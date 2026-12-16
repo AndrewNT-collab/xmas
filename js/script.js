@@ -20,6 +20,13 @@
   for (let i = 0; i < 14; i++) { const b = document.createElement('i'); b.style.setProperty('--i', i); lights.append(b); }
 
   const deco = $('.deco');
+  // Gentle snowfall starts only after the letter is revealed.
+  for (let i = 0; i < 34; i++) {
+    const flake = document.createElement('i');
+    flake.className = 'snowflake';
+    flake.style.cssText = `left:${Math.random()*100}%;--fall:${8+Math.random()*12}s;--delay:${-Math.random()*18}s;--drift:${-35+Math.random()*70}px;--size:${2+Math.random()*4}px`;
+    deco.append(flake);
+  }
   for (let i = 0; i < 16; i++) {
     const s = document.createElement('b');
     s.className = 'sp'; s.textContent = '\u2726';
