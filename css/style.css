@@ -229,3 +229,30 @@ h1{font-size:clamp(2rem,8.5vw,3.3rem);overflow-wrap:anywhere}
  .photo{width:82%}.p2{width:72%}.p3{width:86%}
  .nudge-card{padding:24px 18px 20px}
 }
+
+
+/* Photo-only reminder popup */
+.nudge-card{width:min(88vw,360px);padding:22px;background:linear-gradient(145deg,#fff8e9,#f0dfba)}
+.photo-popup-frame{width:100%;aspect-ratio:4/5;max-height:58vh;border:10px solid #fffdf5;outline:1px solid #c9a76b;background:linear-gradient(145deg,#eadfc8,#d9c49d);box-shadow:0 5px 18px #4b2b1b40,inset 0 0 0 1px #cbb98f}
+.nudge-open{display:block;margin:18px auto 0;min-width:54px;min-height:42px;font-size:1.25rem}
+.msg::after{content:none}
+
+/* A proper wrapped present */
+.box:before,.lid:before{content:"";position:absolute;left:0;right:0;top:50%;height:17px;translate:0 -50%;background:linear-gradient(#f4d98c,#d6ad50 48%,#f8e5a9);box-shadow:0 1px 3px #54220b55}
+.box .rib,.lid .rib{background:linear-gradient(90deg,#f8e6aa,#d7ae55 48%,#f5df9b);width:24px;box-shadow:0 0 2px #6d451c}
+.gbow{width:104px;height:66px;top:-24px;filter:drop-shadow(0 3px 2px #4b241c88)}
+.gift .box{background:linear-gradient(110deg,#d33a43,#a91e2a 55%,#c52d36)}
+.gift .lid{background:linear-gradient(110deg,#e04a50,#b8202d 60%,#cf303a)}
+
+/* Gift reaction popup */
+.like-modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;padding:20px;background:#170b09a8;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.like-modal.show{opacity:1;visibility:visible}
+.like-card{position:relative;width:min(100%,360px);padding:34px 22px 28px;border:2px solid #e5c47b;border-radius:20px;background:linear-gradient(145deg,#fff8e9,#f0dfba);text-align:center;box-shadow:0 18px 55px #0008;transform:translateY(18px) scale(.94);transition:transform .4s cubic-bezier(.2,1.3,.3,1);overflow:hidden}
+.like-modal.show .like-card{transform:none}
+.like-card h2{font:600 clamp(1.8rem,8vw,2.3rem) 'Dancing Script',cursive;color:var(--burg);margin:4px 0 28px}
+.like-close{position:absolute;right:10px;top:8px;width:34px;height:34px;border-radius:50%;font-size:1.5rem;color:var(--burg);background:#ead7ae}
+.like-actions{display:flex;align-items:center;justify-content:center;gap:16px;min-height:68px}
+.like-actions button{min-width:88px;min-height:44px;padding:10px 20px;border-radius:999px;font-weight:700;transition:transform .25s cubic-bezier(.2,1.5,.3,1),font-size .25s, padding .25s}
+.like-yes{position:relative;z-index:2;background:var(--burg);color:#fff;box-shadow:0 4px 10px #7a162644;transform-origin:center}
+.like-no{background:#e6d7b9;color:var(--ink);border:1px solid #cdb98e}
+@media(max-width:380px){.photo-popup-frame{border-width:8px}.like-card{padding:30px 16px 24px}}
