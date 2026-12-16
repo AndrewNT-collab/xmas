@@ -9,7 +9,7 @@
   const env = $('#envelope'), scene = $('#scene1'), letter = $('#letter');
   const gift = $('#gift'), final = $('#finalMsg');
   const toast = $('#nudgeToast'), modal = $('#nudgeModal');
-  const closeNudge = $('#closeNudge'), openFromNudge = $('#openFromNudge');
+  const closeNudge = $('#closeNudge');
   const likeModal = $('#likeModal'), likeYes = $('#likeYes'), likeNo = $('#likeNo');
   const closeLike = $('#closeLike');
   let reminderTimers = [];
@@ -70,7 +70,6 @@
     }
   };
   env.addEventListener('click', openLetter);
-  openFromNudge?.addEventListener('click', () => { modal?.classList.remove('show'); openLetter(); });
   closeNudge?.addEventListener('click', () => modal?.classList.remove('show'));
   modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('show'); });
   startReminders();
@@ -86,7 +85,8 @@
     : null;
   document.querySelectorAll('[data-reveal]').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
 
-  gift.addEventListener('click', async () => {
+  gift.addEventListener('click', async (event) => {
+    event.preventDefault();
     if (gift.classList.contains('open')) return;
     gift.classList.add('untie'); await wait(800);     // pita terurai
     gift.classList.add('open');                       // tutup kotak terbuka
@@ -103,6 +103,7 @@
     final.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
     await wait(5000);
     likeModal?.classList.add('show');
+    likeModal?.setAttribute('aria-hidden', 'false');
   });
 
   let yesScale = 1;
@@ -115,10 +116,11 @@
   });
   likeYes?.addEventListener('click', () => {
     likeModal?.classList.remove('show');
+    likeModal?.setAttribute('aria-hidden', 'true');
     if (final) final.innerHTML = '<p class="big">YAY!! ♡</p><p>I'm glad you like it!</p>';
   });
-  closeLike?.addEventListener('click', () => likeModal?.classList.remove('show'));
+  closeLike?.addEventListener('click', () => { likeModal?.classList.remove('show'); likeModal?.setAttribute('aria-hidden', 'true'); });
   likeModal?.addEventListener('click', (e) => {
-    if (e.target === likeModal) likeModal.classList.remove('show');
+    if (e.target === likeModal) { likeModal.classList.remove('show'); likeModal.setAttribute('aria-hidden', 'true'); }
   });
 })();
