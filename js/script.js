@@ -1,0 +1,65 @@
+(() => {
+  // ===== EDIT PESAN AKHIR DI SINI (satu string = satu baris) =====
+  const FINAL_MESSAGE = ["Thank you for being here. \u2661", "Merry Christmas!"];
+  // ===============================================================
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s) => document.querySelector(s);
+  const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
+  const env = $('#envelope'), scene = $('#scene1'), letter = $('#letter');
+  const gift = $('#gift'), final = $('#finalMsg');
+
+  if (!env || !scene || !letter || !gift || !final || !$('.lights') || !$('.deco')) {
+    console.error('Christmas Letter: elemen penting tidak ditemukan. Periksa index.html.');
+    return;
+  }
+
+  final.innerHTML = FINAL_MESSAGE.map((t, i) => `<p class="${i ? 'big' : ''}">${t}</p>`).join('');
+
+  const lights = $('.lights');
+  for (let i = 0; i < 14; i++) { const b = document.createElement('i'); b.style.setProperty('--i', i); lights.append(b); }
+
+  const deco = $('.deco');
+  for (let i = 0; i < 16; i++) {
+    const s = document.createElement('b');
+    s.className = 'sp'; s.textContent = '\u2726';
+    const left = Math.random() < .5 ? 1 + Math.random() * 7 : 92 + Math.random() * 7;
+    s.style.cssText = `left:${left}%;top:${16 + Math.random() * 78}%;--d:${(Math.random() * 3).toFixed(2)}s;font-size:${10 + Math.random() * 10}px`;
+    deco.append(s);
+  }
+
+  env.addEventListener('click', async () => {
+    if (env.dataset.open) return;
+    env.dataset.open = 1;
+    env.classList.add('opening'); await wait(1000);   // flap membuka, segel memudar
+    env.classList.add('pull');    await wait(1400);   // kertas ditarik keluar
+    env.classList.add('zoom'); scene.classList.add('fade'); await wait(600); // mendekat ke penonton
+    letter.classList.add('on'); letter.removeAttribute('aria-hidden'); await wait(1200);
+    for (const s of ['garland', 'bows', 'lights', 'tree', 'orn', 'sparkle']) {
+      letter.classList.add('s-' + s);
+      await wait(s === 'lights' ? 2200 : s === 'tree' ? 1800 : 900);
+    }
+  });
+
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: $('.scroll'), threshold: .25 })
+    : null;
+  document.querySelectorAll('[data-reveal]').forEach((el) => io ? io.observe(el) : el.classList.add('in'));
+
+  gift.addEventListener('click', async () => {
+    if (gift.classList.contains('open')) return;
+    gift.classList.add('untie'); await wait(800);     // pita terurai
+    gift.classList.add('open');                       // tutup kotak terbuka
+    const zone = $('#giftZone');
+    for (let i = 0; i < 18; i++) {
+      const s = document.createElement('b');
+      s.className = 'burst'; s.textContent = '\u2726';
+      const a = (i / 18) * Math.PI * 2, d = 70 + Math.random() * 90;
+      s.style.cssText = `--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d - 40}px;font-size:${10 + Math.random() * 12}px`;
+      zone.append(s); setTimeout(() => s.remove(), 1500);
+    }
+    await wait(700);
+    final.classList.add('show');
+    final.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+  });
+})();
