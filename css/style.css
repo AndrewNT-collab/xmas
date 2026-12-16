@@ -256,3 +256,15 @@ h1{font-size:clamp(2rem,8.5vw,3.3rem);overflow-wrap:anywhere}
 .like-yes{position:relative;z-index:2;background:var(--burg);color:#fff;box-shadow:0 4px 10px #7a162644;transform-origin:center}
 .like-no{background:#e6d7b9;color:var(--ink);border:1px solid #cdb98e}
 @media(max-width:380px){.photo-popup-frame{border-width:8px}.like-card{padding:30px 16px 24px}}
+
+
+/* Interaction reliability fixes */
+#envelope{z-index:2;pointer-events:auto;cursor:pointer}
+#envelope>span{pointer-events:none}
+.gift{z-index:5;position:relative;pointer-events:auto;isolation:isolate;touch-action:manipulation}
+.gift>*{pointer-events:none}
+.nudge-modal{z-index:100}
+.like-modal{z-index:1000}
+.photo-popup-frame{position:relative;overflow:hidden}
+.photo-popup-frame img{display:block;width:100%;height:100%;object-fit:cover}
+.nudge-toast{z-index:101}
