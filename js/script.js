@@ -8,6 +8,9 @@
   const wait = (ms) => new Promise((r) => setTimeout(r, reduce ? 0 : ms));
   const env = $('#envelope'), scene = $('#scene1'), letter = $('#letter');
   const gift = $('#gift'), final = $('#finalMsg');
+  const toast = $('#nudgeToast'), modal = $('#nudgeModal');
+  const closeNudge = $('#closeNudge'), openFromNudge = $('#openFromNudge');
+  let reminderTimers = [];
 
   if (!env || !scene || !letter || !gift || !final || !$('.lights') || !$('.deco')) {
     console.error('Christmas Letter: elemen penting tidak ditemukan. Periksa index.html.');
@@ -35,9 +38,26 @@
     deco.append(s);
   }
 
-  env.addEventListener('click', async () => {
+  const clearReminders = () => {
+    reminderTimers.forEach(clearTimeout);
+    reminderTimers = [];
+    toast?.classList.remove('show');
+    modal?.classList.remove('show');
+  };
+  const startReminders = () => {
+    reminderTimers.push(setTimeout(() => {
+      if (env.dataset.open) return;
+      toast?.classList.add('show');
+      reminderTimers.push(setTimeout(() => {
+        if (!env.dataset.open) modal?.classList.add('show');
+      }, 5000));
+    }, 30000));
+  };
+  const openLetter = async () => {
     if (env.dataset.open) return;
     env.dataset.open = 1;
+    clearReminders();
+    env.classList.remove('nudge');
     env.classList.add('opening'); await wait(1000);   // flap membuka, segel memudar
     env.classList.add('pull');    await wait(1400);   // kertas ditarik keluar
     env.classList.add('zoom'); scene.classList.add('fade'); await wait(600); // mendekat ke penonton
@@ -46,7 +66,18 @@
       letter.classList.add('s-' + s);
       await wait(s === 'lights' ? 2200 : s === 'tree' ? 1800 : 900);
     }
-  });
+  };
+  env.addEventListener('click', openLetter);
+  openFromNudge?.addEventListener('click', () => { modal?.classList.remove('show'); openLetter(); });
+  closeNudge?.addEventListener('click', () => modal?.classList.remove('show'));
+  modal?.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('show'); });
+  startReminders();
+  const nudgeLoop = setInterval(() => {
+    if (env.dataset.open) { clearInterval(nudgeLoop); return; }
+    env.classList.remove('nudge');
+    void env.offsetWidth;
+    env.classList.add('nudge');
+  }, 5000);
 
   const io = 'IntersectionObserver' in window
     ? new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { root: $('.scroll'), threshold: .25 })
