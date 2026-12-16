@@ -18,10 +18,8 @@
   <div id="nudgeModal" class="nudge-modal" role="dialog" aria-modal="true" aria-labelledby="nudgeTitle">
     <div class="nudge-card">
       <button id="closeNudge" class="nudge-close" aria-label="Close">×</button>
-      <div class="nudge-face">😤</div>
-      <h2 id="nudgeTitle">Senggg!</h2>
-      <p>I've been waiting here for you. Don't leave me hanging! 🥺</p>
-      <button id="openFromNudge" class="nudge-open">Okay, okay! Open it ♡</button>
+      <div class="photo-popup-frame" aria-label="Photo frame"></div>
+      <button id="openFromNudge" class="nudge-open" aria-label="Continue">♡</button>
     </div>
   </div>
   <button id="envelope" class="envelope" aria-label="Open the letter">
@@ -78,6 +76,16 @@
           <svg class="gbow"><use href="#bow"/></svg>
         </button>
         <div id="finalMsg" class="final" aria-live="polite"></div>
+        <div id="likeModal" class="like-modal" role="dialog" aria-modal="true" aria-labelledby="likeTitle">
+          <div class="like-card">
+            <button id="closeLike" class="like-close" aria-label="Close">×</button>
+            <h2 id="likeTitle">Do you like it?</h2>
+            <div class="like-actions">
+              <button id="likeYes" class="like-yes">Yes ♡</button>
+              <button id="likeNo" class="like-no">No</button>
+            </div>
+          </div>
+        </div>
       </section>
     </article>
   </div>
