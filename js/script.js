@@ -10,6 +10,8 @@
   const gift = $('#gift'), final = $('#finalMsg');
   const toast = $('#nudgeToast'), modal = $('#nudgeModal');
   const closeNudge = $('#closeNudge'), openFromNudge = $('#openFromNudge');
+  const likeModal = $('#likeModal'), likeYes = $('#likeYes'), likeNo = $('#likeNo');
+  const closeLike = $('#closeLike');
   let reminderTimers = [];
 
   if (!env || !scene || !letter || !gift || !final || !$('.lights') || !$('.deco')) {
@@ -99,5 +101,24 @@
     await wait(700);
     final.classList.add('show');
     final.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
+    await wait(5000);
+    likeModal?.classList.add('show');
+  });
+
+  let yesScale = 1;
+  likeNo?.addEventListener('click', () => {
+    yesScale = Math.min(yesScale + 0.28, 3.4);
+    if (likeYes) {
+      likeYes.style.transform = `scale(${yesScale})`;
+      likeYes.style.fontSize = `${1 + (yesScale - 1) * 0.22}rem`;
+    }
+  });
+  likeYes?.addEventListener('click', () => {
+    likeModal?.classList.remove('show');
+    if (final) final.innerHTML = '<p class="big">YAY!! ♡</p><p>I'm glad you like it!</p>';
+  });
+  closeLike?.addEventListener('click', () => likeModal?.classList.remove('show'));
+  likeModal?.addEventListener('click', (e) => {
+    if (e.target === likeModal) likeModal.classList.remove('show');
   });
 })();
