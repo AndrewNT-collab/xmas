@@ -117,7 +117,7 @@
   likeYes?.addEventListener('click', () => {
     likeModal?.classList.remove('show');
     likeModal?.setAttribute('aria-hidden', 'true');
-    if (final) final.innerHTML = "<p class='big'>YAY!! ♡</p><p>I'm glad you like it!</p>";
+    if (final) final.innerHTML = "<p class='big'>I knew you would. ♡</p>";
   });
   closeLike?.addEventListener('click', () => { likeModal?.classList.remove('show'); likeModal?.setAttribute('aria-hidden', 'true'); });
   likeModal?.addEventListener('click', (e) => {
