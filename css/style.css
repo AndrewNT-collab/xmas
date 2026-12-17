@@ -312,8 +312,8 @@ h1{font-size:clamp(2rem,8.5vw,3.3rem);overflow-wrap:anywhere}
     position: absolute;
     right: -35px;
     bottom: -20px;
-    width: 600px;
-    height: 400px;
+    width: 540px;
+    height: 360px;
     background-image: url('../assets/decorations/img3.png');
     background-position: right bottom;
     background-repeat: no-repeat;
@@ -359,12 +359,12 @@ h1{font-size:clamp(2rem,8.5vw,3.3rem);overflow-wrap:anywhere}
     position: absolute;
     left: -25px;
     bottom: -25px;
-    width: 900px;
-    height: 475px;
+    width: 820px;
+    height: 433px;
     background: url('../assets/decorations/img.png') left bottom / contain no-repeat;
     z-index: 2;
     font-size: 0;
     rotate: 0deg;
 }
 #scene1.fade .scene-decor{opacity:0;transition:opacity .7s}
-@media(max-width:480px){.pine{width:150px;height:70px}.pine-tl{top:5%;left:-45px}.pine-br{right:-48px;bottom:5%}.scene-lights{left:12%;right:12%;top:10%}.bell{right:12%;top:26%}.star-left{left:12%;bottom:22%}}
+@media(max-width:480px){.pine{width:150px;height:70px}.pine-tl{top:5%;left:-45px}.pine-br{width:135px;height:90px;right:-48px;bottom:5%}.scene-lights{left:12%;right:12%;top:10%}.bell{right:12%;top:26%}.star-left{left:12%;bottom:22%}}
