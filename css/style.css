@@ -414,3 +414,13 @@ h1{font-size:clamp(2rem,8.5vw,3.3rem);overflow-wrap:anywhere}
   .parchment::after{inset:8px}
   .page{padding-top:48px;padding-bottom:145px}
 }
+
+
+/* Smaller reminder notification frame */
+.nudge-toast{
+  width:min(62vw,260px);
+  padding:8px 12px;
+  border-radius:12px;
+  font-size:.88rem;
+  line-height:1.25;
+}
