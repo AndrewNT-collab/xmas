@@ -429,11 +429,11 @@ h1{font-size:clamp(2rem,8.5vw,3.3rem);overflow-wrap:anywhere}
 }
 
 
-/* Custom photo background: place bg.jpg inside the assets folder */
+/* Custom photo background: place bg.png inside the assets folder */
 .table{
   background-image:
     linear-gradient(rgba(20,9,5,.28),rgba(20,9,5,.38)),
-    url("../assets/bg.jpg");
+    url("../assets/bg.png");
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
@@ -443,7 +443,7 @@ h1{font-size:clamp(2rem,8.5vw,3.3rem);overflow-wrap:anywhere}
   background-color:#3a2113;
   background-image:
     linear-gradient(rgba(20,9,5,.28),rgba(20,9,5,.38)),
-    url("../assets/bg.jpg");
+    url("../assets/bg.png");
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
@@ -452,7 +452,7 @@ h1{font-size:clamp(2rem,8.5vw,3.3rem);overflow-wrap:anywhere}
   background-color:#3a2113;
   background-image:
     linear-gradient(rgba(20,9,5,.28),rgba(20,9,5,.38)),
-    url("../assets/bg.jpg");
+    url("../assets/bg.png");
   background-size:cover;
   background-position:center;
   background-repeat:no-repeat;
