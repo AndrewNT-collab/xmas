@@ -276,3 +276,30 @@ h1{font-size:clamp(2rem,8.5vw,3.3rem);overflow-wrap:anywhere}
 .like-yes{z-index:5;transform-origin:center center}
 /* The letter itself should not have the gift's gold frame */
 .parchment{border:0}
+
+
+/* Christmas Eve tabletop details — kept subtle around the envelope */
+#scene1{isolation:isolate;overflow:hidden}
+.scene-decor{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+#envelope{z-index:3}
+.pine{position:absolute;width:clamp(145px,30vw,270px);height:92px;opacity:.96;filter:drop-shadow(0 5px 5px #1b0d0870)}
+.pine:before{content:"";position:absolute;left:0;top:50%;width:100%;height:3px;background:#315b32;border-radius:50%;transform:rotate(-18deg)}
+.pine span,.pine i,.pine b{position:absolute;display:block;width:75%;height:15px;left:8%;top:22%;border-radius:100% 0 100% 0;background:linear-gradient(90deg,#183d29,#47784a);transform:rotate(24deg);box-shadow:22px 17px 0 -1px #285333,48px 29px 0 -2px #426f3c,76px 38px 0 -3px #1d492e}
+.pine i{top:46%;left:18%;transform:rotate(-15deg) scaleX(.8)}
+.pine b{top:5%;left:32%;transform:rotate(38deg) scaleX(.7)}
+.pine-tl{top:3%;left:-24px;rotate:-8deg}
+.pine-br{right:-28px;bottom:3%;rotate:168deg}
+.pine:after{content:"";position:absolute;right:16%;top:34%;width:11px;height:11px;border-radius:50%;background:#b3202a;box-shadow:14px 9px 0 #c52d36,25px -3px 0 #a51d2b,8px 17px 0 1px #d9a441}
+.scene-lights{position:absolute;top:8%;left:18%;right:18%;height:42px;border-top:1px solid #d6b66f;border-radius:50%;opacity:.85}
+.scene-lights i{position:absolute;top:13px;width:8px;height:11px;border-radius:50%;background:#ffd978;box-shadow:0 0 10px 3px #ffd97899;animation:tableTwinkle 1.8s ease-in-out infinite alternate}
+.scene-lights i:nth-child(1){left:4%;top:8px}.scene-lights i:nth-child(2){left:18%;top:17px}.scene-lights i:nth-child(3){left:33%;top:23px}.scene-lights i:nth-child(4){left:51%;top:25px}.scene-lights i:nth-child(5){left:68%;top:21px}.scene-lights i:nth-child(6){left:83%;top:13px}.scene-lights i:nth-child(7){left:96%;top:5px}
+.scene-lights i:nth-child(2n){animation-delay:.6s}
+@keyframes tableTwinkle{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.35)}}
+.table-trinket{position:absolute;color:#e8c16c;text-shadow:0 3px 5px #1b0d08aa;pointer-events:none}
+.bell{right:17%;top:23%;font-size:clamp(24px,5vw,42px);rotate:18deg}
+.star-left{left:18%;bottom:23%;font-size:28px}
+.star-right{right:23%;bottom:18%;font-size:20px;color:#f4d98c}
+.open-it{position:absolute;left:50%;bottom:max(8%,env(safe-area-inset-bottom));translate:-50% 0;padding:8px 23px;border:1px solid #e4c77d;border-radius:999px;background:linear-gradient(145deg,#fff2d1,#e8d09a);color:#7a1626;font:600 1.12rem 'Dancing Script',cursive;letter-spacing:.04em;box-shadow:0 4px 12px #1b0d0870, inset 0 1px #fff9;rotate:-3deg;animation:openItFloat 2.4s ease-in-out infinite}
+@keyframes openItFloat{50%{translate:-50% -5px;rotate:0deg}}
+#scene1.fade .scene-decor{opacity:0;transition:opacity .7s}
+@media(max-width:480px){.pine{width:150px;height:70px}.pine-tl{top:5%;left:-45px}.pine-br{right:-48px;bottom:5%}.scene-lights{left:12%;right:12%;top:10%}.bell{right:12%;top:26%}.star-left{left:12%;bottom:22%}}
