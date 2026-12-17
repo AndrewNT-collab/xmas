@@ -282,14 +282,11 @@ h1{font-size:clamp(2rem,8.5vw,3.3rem);overflow-wrap:anywhere}
 #scene1{isolation:isolate;overflow:hidden}
 .scene-decor{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
 #envelope{z-index:3}
-.pine{position:absolute;width:clamp(190px,36vw,310px);height:132px;opacity:1;filter:drop-shadow(0 7px 6px #1b0d0870)}
-.pine:before{content:"";position:absolute;left:2%;top:53%;width:96%;height:6px;background:linear-gradient(#52794b,#183d29);border-radius:50%;transform:rotate(-18deg);box-shadow:0 2px 3px #120b08aa}
-.pine span,.pine i,.pine b{position:absolute;display:block;width:74px;height:23px;left:5%;top:15%;border-radius:85% 18% 85% 18%;background:linear-gradient(155deg,#6d9b59 0%,#397344 40%,#1b492f 100%);transform:rotate(24deg);box-shadow:22px 17px 0 -1px #326b3c,45px 33px 0 -2px #285a34,68px 48px 0 -1px #477b42,91px 60px 0 -3px #1d492e}
-.pine i{top:42%;left:12%;width:78px;height:25px;transform:rotate(-15deg);background:linear-gradient(155deg,#78a763,#3c7745 48%,#1d492e);box-shadow:23px 16px 0 -1px #3d7540,48px 30px 0 -2px #245331,74px 44px 0 -2px #477b42}
-.pine b{top:0;left:30%;width:72px;height:24px;transform:rotate(38deg);background:linear-gradient(155deg,#689858,#326b3c 65%,#1d492e);box-shadow:22px 15px 0 -1px #32683a,46px 29px 0 -2px #1d492e,70px 42px 0 -3px #477b42}
-.pine-tl{top:2%;left:-32px;rotate:-8deg}
-.pine-br{right:-38px;bottom:2%;rotate:168deg}
-.pine:after{content:"";position:absolute;right:16%;top:34%;width:13px;height:13px;border-radius:50%;background:#b3202a;box-shadow:15px 9px 0 #c52d36,28px -3px 0 #a51d2b,10px 19px 0 1px #d9a441}
+.pine{position:absolute;width:clamp(210px,31vw,390px);height:clamp(105px,16vw,180px);background:url('../assets/decorations/christmas-garland.svg') center/contain no-repeat;filter:drop-shadow(0 5px 5px #160b0877)}
+.pine span,.pine i,.pine b{display:none}
+.pine:before,.pine:after{content:none}
+.pine-tl{top:1%;left:-34px;rotate:-10deg}
+.pine-br{right:-40px;bottom:0;rotate:170deg}
 .scene-lights{position:absolute;top:8%;left:18%;right:18%;height:42px;border-top:1px solid #d6b66f;border-radius:50%;opacity:.85}
 .scene-lights i{position:absolute;top:13px;width:8px;height:11px;border-radius:50%;background:#ffd978;box-shadow:0 0 10px 3px #ffd97899;animation:tableTwinkle 1.8s ease-in-out infinite alternate}
 .scene-lights i:nth-child(1){left:4%;top:8px}.scene-lights i:nth-child(2){left:18%;top:17px}.scene-lights i:nth-child(3){left:33%;top:23px}.scene-lights i:nth-child(4){left:51%;top:25px}.scene-lights i:nth-child(5){left:68%;top:21px}.scene-lights i:nth-child(6){left:83%;top:13px}.scene-lights i:nth-child(7){left:96%;top:5px}
@@ -299,9 +296,9 @@ h1{font-size:clamp(2rem,8.5vw,3.3rem);overflow-wrap:anywhere}
 .bell{right:17%;top:23%;font-size:clamp(24px,5vw,42px);rotate:18deg}
 .star-left{left:18%;bottom:23%;font-size:28px}
 .star-right{right:23%;bottom:18%;font-size:20px;color:#f4d98c}
-.open-it{position:absolute;left:-16px;bottom:-22px;width:clamp(235px,31vw,390px);height:clamp(125px,18vw,190px);display:flex;align-items:center;justify-content:flex-start;padding:0 0 0 28px;color:#fff0c5;font:600 clamp(1.45rem,2.8vw,2.15rem) 'Dancing Script',cursive;letter-spacing:.04em;text-shadow:0 2px 3px #7b1420;rotate:0deg;clip-path:polygon(0 0,10% 5%,23% 18%,38% 38%,54% 59%,73% 80%,100% 100%,0 100%);background:linear-gradient(145deg,#f7d76f,#d6a33e 70%,#b77d2c);filter:drop-shadow(0 5px 7px #1b0d0877);animation:none}
-.open-it:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,#d92c37 0%,#b7192b 75%,#971527 100%);clip-path:polygon(0 0,9% 7%,22% 20%,37% 40%,53% 61%,72% 82%,94% 100%,0 100%);z-index:-1}
-.open-it:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:#f2d17a;opacity:.95}
-@media(max-width:480px){.open-it{width:235px;height:126px;left:-14px;bottom:-18px;padding-left:22px;font-size:1.55rem}}
+.open-it{position:absolute;left:clamp(20px,5vw,58px);bottom:clamp(24px,6vh,58px);min-width:190px;padding:12px 30px;text-align:center;color:#fff0d0;font:600 clamp(1.25rem,2vw,1.65rem) 'Dancing Script',cursive;letter-spacing:.04em;text-shadow:0 2px 3px #650d18;background:linear-gradient(180deg,#ef6870 0%,#c72b3c 48%,#99192b 100%);border:1px solid #f5c978;box-shadow:0 6px 12px #170a0877,inset 0 2px 3px #ffffff55,inset 0 -4px 5px #650d1855;rotate:-5deg;z-index:2}
+.open-it:before,.open-it:after{content:"";position:absolute;top:5px;bottom:5px;width:38px;background:linear-gradient(180deg,#d94855,#a7192b);z-index:-1}
+.open-it:before{left:-23px;clip-path:polygon(0 0,100% 0,100% 100%,0 100%,35% 50%)}
+.open-it:after{right:-23px;clip-path:polygon(0 0,100% 0,65% 50%,100% 100%,0 100%)}
 #scene1.fade .scene-decor{opacity:0;transition:opacity .7s}
 @media(max-width:480px){.pine{width:150px;height:70px}.pine-tl{top:5%;left:-45px}.pine-br{right:-48px;bottom:5%}.scene-lights{left:12%;right:12%;top:10%}.bell{right:12%;top:26%}.star-left{left:12%;bottom:22%}}
