@@ -69,7 +69,13 @@
     env.classList.add('opening'); await wait(1000);   // flap membuka, segel memudar
     env.classList.add('pull');    await wait(1400);   // kertas ditarik keluar
     env.classList.add('zoom'); scene.classList.add('fade'); await wait(600); // mendekat ke penonton
-    letter.classList.add('on'); letter.removeAttribute('aria-hidden'); await wait(1200);
+    letter.classList.add('on'); letter.removeAttribute('aria-hidden');
+    // Load gallery photos only after the recipient opens the letter.
+    document.querySelectorAll('.gallery img[data-src]').forEach((img) => {
+      img.src = img.dataset.src;
+      img.removeAttribute('data-src');
+    });
+    await wait(1200);
     for (const s of ['garland', 'bows', 'lights', 'tree', 'orn', 'sparkle']) {
       letter.classList.add('s-' + s);
       await wait(s === 'lights' ? 2200 : s === 'tree' ? 1800 : 900);
