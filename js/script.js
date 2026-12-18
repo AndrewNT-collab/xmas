@@ -10,6 +10,7 @@
   const gift = $('#gift'), final = $('#finalMsg');
   const toast = $('#nudgeToast'), modal = $('#nudgeModal');
   const closeNudge = $('#closeNudge');
+  const nudgeImage = $('#nudgeModal .photo-popup-frame img');
   const likeModal = $('#likeModal'), likeYes = $('#likeYes'), likeNo = $('#likeNo');
   const closeLike = $('#closeLike');
   let reminderTimers = [];
@@ -51,7 +52,12 @@
       if (env.dataset.open) return;
       toast?.classList.add('show');
       reminderTimers.push(setTimeout(() => {
-        if (!env.dataset.open) modal?.classList.add('show');
+        if (!env.dataset.open) {
+          if (nudgeImage && !nudgeImage.getAttribute('src')) {
+            nudgeImage.src = nudgeImage.dataset.src;
+          }
+          modal?.classList.add('show');
+        }
       }, 5000));
     }, 30000));
   };
